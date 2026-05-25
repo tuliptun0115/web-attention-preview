@@ -1,0 +1,9 @@
+.gcloudignore
+.git
+.gitignore
+node_modules
+public/output
+stats.json
+server.log
+deploy.ps1
+.env

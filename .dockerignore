@@ -1,0 +1,8 @@
+node_modules
+.env
+.git
+.gitignore
+public/output/cache/*
+stats.json
+server.log
+npm-debug.log

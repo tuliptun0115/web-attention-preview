@@ -1,0 +1,16 @@
+{
+  "name": "web-attention-preview-local-engine",
+  "version": "1.0.0",
+  "private": true,
+  "type": "commonjs",
+  "scripts": {
+    "analyze": "node analyze_attention.js",
+    "install:browsers": "npx playwright install chromium"
+  },
+  "dependencies": {
+    "@google/generative-ai": "^0.24.1",
+    "dotenv": "^17.4.2",
+    "playwright": "^1.59.1",
+    "sharp": "^0.34.5"
+  }
+}

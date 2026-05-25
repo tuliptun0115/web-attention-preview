@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Web Attention Preview</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div>
+        <h1>Web Attention Preview</h1>
+        <p>貼上網址，產生首屏注意力熱區、風險提示與 PM 可讀報告。</p>
+      </div>
+      <a class="ghost-link" href="/guide">使用說明</a>
+    </header>
+
+    <section class="tool-panel">
+      <label for="url-input">網址</label>
+      <div class="url-row">
+        <input id="url-input" type="url" placeholder="https://example.com">
+        <button id="analyze-btn" type="button">開始分析</button>
+      </div>
+
+      <div class="controls">
+        <label class="segmented">
+          <input type="radio" name="device" value="desktop" checked>
+          <span>Desktop</span>
+        </label>
+        <label class="segmented">
+          <input type="radio" name="device" value="mobile">
+          <span>Mobile</span>
+        </label>
+        <label class="toggle">
+          <input id="with-llm" type="checkbox">
+          <span>啟用 LLM 建議</span>
+        </label>
+      </div>
+
+      <label for="context-input">分析脈絡</label>
+      <textarea id="context-input" rows="3" placeholder="例如：請特別檢查 CTA 是否清楚、Hero 是否搶到注意力"></textarea>
+
+      <div id="status" class="status">等待分析。</div>
+    </section>
+
+    <section id="result-panel" class="result-panel" hidden>
+      <div class="result-head">
+        <div>
+          <h2>最新結果</h2>
+          <p id="result-meta"></p>
+        </div>
+        <div class="actions">
+          <a id="open-report" class="button-link" target="_blank" rel="noreferrer">開啟報告</a>
+          <a id="open-json" class="ghost-link" target="_blank" rel="noreferrer">JSON</a>
+        </div>
+      </div>
+      <img id="heatmap-img" alt="attention heatmap preview">
+      <div class="result-grid">
+        <div>
+          <h3>Top attention blocks</h3>
+          <ol id="cluster-list"></ol>
+        </div>
+        <div>
+          <h3>風險提示</h3>
+          <ul id="risk-list"></ul>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>

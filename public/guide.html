@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>使用說明 - Web Attention Preview</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div>
+        <h1>使用說明</h1>
+        <p>這個本地前台會呼叫 `skills/web-attention-preview/runtime/analyze_attention.js`，產生 heatmap、JSON 與 HTML 報告。</p>
+      </div>
+      <a class="ghost-link" href="/">回首頁</a>
+    </header>
+
+    <section class="tool-panel">
+      <h2>使用流程</h2>
+      <ol>
+        <li>輸入網址。</li>
+        <li>選 desktop 或 mobile。</li>
+        <li>需要 PM 建議時勾選 LLM。</li>
+        <li>按「開始分析」。</li>
+        <li>開啟最新 HTML 報告。</li>
+      </ol>
+    </section>
+
+    <section class="tool-panel">
+      <h2>限制</h2>
+      <ul>
+        <li>這是 layout heuristic preview，不是真實 eye-tracking。</li>
+        <li>防爬、登入牆、cookie banner、paywall 都可能降低結果可信度。</li>
+        <li>若啟用 LLM，請先設定 `GEMINI_API_KEY`。</li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>

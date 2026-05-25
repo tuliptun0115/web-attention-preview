@@ -1,0 +1,35 @@
+{
+  "name": "web-attention-preview",
+  "version": "1.0.0",
+  "description": "Local web attention heatmap preview tool with optional Gemini UX insights.",
+  "main": "index.js",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js",
+    "skill:install": "powershell -ExecutionPolicy Bypass -File .\\skills\\web-attention-preview\\install_local_engine.ps1",
+    "skill:analyze": "node .\\skills\\web-attention-preview\\runtime\\analyze_attention.js",
+    "attention": "node .\\skills\\web-attention-preview\\runtime\\analyze_attention.js",
+    "attention:interactive": "node .\\skills\\web-attention-preview\\interactive_run_attention_preview.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "ux",
+    "heatmap",
+    "playwright",
+    "attention",
+    "gemini"
+  ],
+  "author": "tuliptun",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@google/generative-ai": "^0.24.1",
+    "axe-core": "^4.11.4",
+    "axe-playwright": "^2.2.2",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "playwright": "^1.59.1",
+    "sharp": "^0.34.5",
+    "@google-cloud/firestore": "^7.10.0"
+  }
+}

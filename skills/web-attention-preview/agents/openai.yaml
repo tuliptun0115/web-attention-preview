@@ -1,0 +1,5 @@
+version: 1
+interface:
+  display_name: Web Attention Preview
+  short_description: Generate a first-screen attention heatmap, JSON result, and HTML report for a webpage.
+  default_prompt: Analyze this webpage with Web Attention Preview. Treat results as layout heuristic preview, not real eye-tracking.

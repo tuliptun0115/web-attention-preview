@@ -1,0 +1,13 @@
+﻿node_modules/
+.env
+.DS_Store
+.claude/
+
+skills/web-attention-preview/runtime/node_modules/
+skills/web-attention-preview/runtime/.env
+skills/web-attention-preview/report/
+skills/_share/
+
+report/
+*.log
+npm-debug.log*

@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Web Attention Preview 使用說明</title>
+  <style>
+    :root { --ink:#172033; --muted:#5b6472; --line:#d8dee9; --bg:#f5f7fb; --panel:#fff; --brand:#0057ff; --green:#0f766e; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--ink); font-family:"Microsoft JhengHei", "Noto Sans TC", Arial, sans-serif; }
+    main { max-width:1040px; margin:0 auto; padding:28px 20px 42px; }
+    header { display:grid; grid-template-columns:1fr auto; gap:24px; align-items:start; padding-bottom:18px; border-bottom:1px solid var(--line); }
+    h1 { margin:0 0 10px; font-size:32px; letter-spacing:0; }
+    h2 { margin:0 0 12px; font-size:20px; }
+    h3 { margin:0 0 8px; font-size:16px; }
+    p { color:var(--muted); line-height:1.7; }
+    section { margin-top:18px; background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:20px; }
+    .tag { display:inline-flex; align-items:center; padding:6px 10px; border-radius:8px; background:#e9f2ff; color:#083b94; font-weight:700; font-size:13px; }
+    .steps { display:grid; grid-template-columns:repeat(3, 1fr); gap:12px; }
+    .step { border:1px solid var(--line); border-radius:8px; padding:14px; background:#fff; }
+    .step strong { display:block; margin-bottom:6px; }
+    code, pre { font-family:Consolas, "Courier New", monospace; }
+    pre { overflow:auto; padding:14px; background:#101828; color:#f8fafc; border-radius:8px; }
+    ul, ol { line-height:1.8; }
+    .ok { color:var(--green); font-weight:700; }
+    @media (max-width:760px) { header, .steps { display:block; } .step { margin-top:10px; } }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div>
+        <h1>Web Attention Preview</h1>
+        <p>這是一個本地端網頁注意力預覽工具。你貼上一個網址，它會產生首屏熱力圖、風險提示和 HTML 報告。</p>
+      </div>
+      <span class="tag">本地端工具</span>
+    </header>
+
+    <section>
+      <h2>最簡單的用法</h2>
+      <p>如果你的資料夾裡看得到 <code>一鍵啟動.bat</code>，請雙擊它。這是最簡單的入口，會自動安裝、啟動本地網頁，並打開 <code>http://127.0.0.1:3000</code>。</p>
+      <p>如果你的資料夾裡沒有 <code>一鍵啟動.bat</code>，但看得到 <code>start.bat</code>，請雙擊 <code>start.bat</code>。它是這個工具資料夾自己的啟動入口。</p>
+    </section>
+
+    <section>
+      <h2>三步驟使用</h2>
+      <div class="steps">
+        <div class="step">
+          <strong>1. 啟動</strong>
+          <p>看得到 <code>一鍵啟動.bat</code> 就點它；沒有的話點 <code>start.bat</code>。</p>
+        </div>
+        <div class="step">
+          <strong>2. 輸入網址</strong>
+          <p>貼上要分析的 URL，選擇 Desktop 或 Mobile。</p>
+        </div>
+        <div class="step">
+          <strong>3. 看報告</strong>
+          <p>打開 <code>report/latest/report.html</code>，一般使用者看這份就好。</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>第一次安裝</h2>
+      <p>如果你不是用一鍵啟動，也可以手動執行：</p>
+      <pre>powershell -ExecutionPolicy Bypass -File .\install_local_engine.ps1</pre>
+      <p>第一次會下載 Playwright Chromium，時間比較久是正常的。</p>
+    </section>
+
+    <section>
+      <h2>手動分析指令</h2>
+      <pre>powershell -ExecutionPolicy Bypass -File .\run_attention_preview.ps1 -Url https://example.com -Device desktop</pre>
+      <p>手機版把 <code>desktop</code> 改成 <code>mobile</code>。</p>
+    </section>
+
+    <section>
+      <h2>輸出檔案</h2>
+      <ul>
+        <li><code>report/latest/report.html</code>：主要閱讀報告。</li>
+        <li><code>report/latest/heatmap.png</code>：首屏熱力圖。</li>
+        <li><code>report/latest/result.json</code>：機器可讀結果。</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>要不要開 LLM？</h2>
+      <p>不開 LLM 也能產生熱力圖。開 LLM 的好處是把結果整理成白話建議，適合 PM、設計、行銷討論。</p>
+      <p>若要啟用，先在 <code>runtime/.env</code> 設定 <code>GEMINI_API_KEY</code>，再使用 <code>-WithLlm</code> 或在網頁上勾選 LLM。</p>
+    </section>
+
+    <section>
+      <h2>重要提醒</h2>
+      <ul>
+        <li><span class="ok">這是快速預覽</span>，不是正式 eye-tracking。</li>
+        <li>如果 confidence 是 low，請先看風險提示，不要直接下結論。</li>
+        <li>不要把真實 API key 放進交付包，也不要截圖公開。</li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>
